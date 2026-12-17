@@ -10,6 +10,7 @@ import ldap
 import ldif
 import sys
 import os
+import platform
 from lib389._constants import DIRSRV_STATE_ONLINE, DSRC_CONTAINER
 
 MAJOR, MINOR, _, _, _ = sys.version_info
@@ -29,6 +30,7 @@ DEFAULTS_PATH = [
     '/usr/share/dirsrv/inf/defaults.inf',
     '/usr/local/share/dirsrv/inf/defaults.inf',
     '/opt/dirsrv/share/dirsrv/inf/defaults.inf',
+    '/opt/ooce/share/dirsrv/inf/defaults.inf',
     '/opt/local/share/dirsrv/inf/defaults.inf',
     '/opt/share/dirsrv/inf/defaults.inf',
 ]
@@ -165,12 +167,15 @@ class Paths(object):
         self._defaults_cached = True
 
         # Now check the dse.ldif (if present) to see if custom paths were set
+        oesubdir = ''
+        if platform.version().startswith('omnios'):
+            oesubdir = 'opt/ooce/'
         if self._serverid:
             # Get the dse.ldif from the instance name
             prefix = os.environ.get('PREFIX', ""),
             if self._serverid.startswith("slapd-"):
                 self._serverid = self._serverid.replace("slapd-", "", 1)
-            dsepath = "{}/etc/dirsrv/slapd-{}/dse.ldif".format(prefix[0], self._serverid)
+            dsepath = "{}/etc/{}dirsrv/slapd-{}/dse.ldif".format(prefix[0], oesubdir, self._serverid)
         elif self._instance is not None:
             ds_paths = Paths(self._instance.serverid, None)
             dsepath = os.path.join(ds_paths.config_dir, 'dse.ldif')

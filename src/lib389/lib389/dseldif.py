@@ -15,6 +15,7 @@ import fnmatch
 from struct import pack, unpack
 from datetime import timedelta
 from stat import ST_MODE
+import platform
 # from lib389.utils import print_nice_time
 from lib389.paths import Paths
 from lib389.utils import ensure_str
@@ -47,7 +48,10 @@ class DSEldif(DSLint):
             prefix = os.environ.get('PREFIX', ""),
             if serverid.startswith("slapd-"):
                 serverid = serverid.replace("slapd-", "", 1)
-            self.path = "{}/etc/dirsrv/slapd-{}/dse.ldif".format(prefix[0], serverid)
+            if platform.version().startswith('omnios'):
+                self.path = "/etc/opt/ooce/dirsrv/slapd-{}/dse.ldif".format(serverid)
+            else:
+                self.path = "{}/etc/dirsrv/slapd-{}/dse.ldif".format(prefix[0], serverid)
         else:
             ds_paths = Paths(self._instance.serverid, self._instance)
             self.path = os.path.join(ds_paths.config_dir, 'dse.ldif')

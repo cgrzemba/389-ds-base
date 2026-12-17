@@ -18,6 +18,7 @@ import socket
 import subprocess
 import getpass
 import configparser
+import platform
 from lib389 import DirSrv
 from lib389._constants import *
 from lib389.properties import *
@@ -263,10 +264,15 @@ class SetupDs(object):
         :return True - if the server id is already in use
                 False - if the server id is available
         """
+        oesubdir = ''
+        if platform.version().startswith('omnios'):
+            oesubdir = 'opt/ooce/'
+
         if prefix != "/usr":
-            inst_dir = prefix + "/etc/dirsrv/slapd-" + serverid
+            inst_dir = prefix + f"/etc/{oesubdir}dirsrv/slapd-{serverid}"
+
         else:
-            inst_dir = "/etc/dirsrv/slapd-" + serverid
+            inst_dir = f"/etc/{oesubdir}dirsrv/slapd-{serverid}"
 
         return os.path.isdir(inst_dir)
 

@@ -144,24 +144,27 @@ DEREF   never
 # /usr/bin/openssl rehash /etc/openldap/certs
 # or (for older versions of openssl)
 # /usr/bin/c_rehash /etc/openldap/certs
-TLS_CACERTDIR /etc/openldap/certs
+TLS_CACERTDIR /etc/{oesubdir}openldap/certs
 # TLS_CACERT /etc/openldap/certs/ca.crt
 
 """
 
 def ldap_conf(inst, basedn, log, args):
     # Print a customised ldap.conf or ldaprc
+    oesubdir = ''
+    if platform.version().startswith('omnios'):
+        oesubdir = 'opt/ooce/'
     print(LDAP_CONF_TEMPLATE.format(
         basedn=basedn,
         ldap_uri=inst.ldapuri,
-        ldap_dns_uri=basedn_to_ldap_dns_uri(basedn),
+        ldap_dns_uri=basedn_to_ldap_dns_uri(basedn), oesubdir = oesubdir,
     ))
 
     # Print a customised ldap.conf to log for test purpose
     log.debug(LDAP_CONF_TEMPLATE.format(
         basedn=basedn,
         ldap_uri=inst.ldapuri,
-        ldap_dns_uri=basedn_to_ldap_dns_uri(basedn),
+        ldap_dns_uri=basedn_to_ldap_dns_uri(basedn), oesubdir = oesubdir,
     ))
 
 DISPLAY_TEMPLATE = """
@@ -190,12 +193,12 @@ ldap_uri = {ldap_dns_uri}
 ; ca_cert
 ; To correctly use TLS, you require the valid CA cert that issued your LDAP TLS
 ; certificates. Sometimes a copy of this may be in your server instance as
-ca_cert = /etc/dirsrv/slapd-<instance>/ca.crt
+ca_cert = /etc/{oesubdir}dirsrv/slapd-<instance>/ca.crt
 ; However that's not guaranteed. You can show the certs from the LDAP server
 ; by sshing to the server and running:
-certutil -L -d /etc/dirsrv/slapd-<instance>/
+certutil -L -d /etc/{oesubdir}dirsrv/slapd-<instance>/
 ; If you can identify the CA certificate name, you can then view it with:
-certutil -L -n <ca cert name> -a -d /etc/dirsrv/slapd-<instance>/
+certutil -L -n <ca cert name> -a -d /etc/{oesubdir}dirsrv/slapd-<instance>/
 ; This should be a pem file you can use in your application's CA.
 ; Some applications don't require a ca certificate parameter, and will use the
 ; ca certificate from /etc/openldap/ldap.conf. You should configure ldap.conf
@@ -290,6 +293,7 @@ def display(inst, basedn, log, args):
         user_rdn=users._filterattrs[0],
         group_rdn=groups._filterattrs[0],
         group_member='member',
+        oesubdir=oesubdir,
     ))
 
     # Print required information to log for test purpose
@@ -308,6 +312,7 @@ def display(inst, basedn, log, args):
         user_rdn=users._filterattrs[0],
         group_rdn=groups._filterattrs[0],
         group_member='member',
+        oesubdir=oesubdir,
     ))
 
 def create_parser(subparsers):
