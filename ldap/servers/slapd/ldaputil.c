@@ -57,10 +57,9 @@
 #include <unistd.h>
 #include <pwd.h>
 #include <libgen.h>
+#include <krb5.h>
 #include <pk11func.h>
 #include "slap.h"
-#include "prtime.h"
-#include "prinrval.h"
 #include "snmp_collator.h"
 
 /* need mutex around ldap_initialize - see https://fedorahosted.org/389/ticket/348 */
@@ -861,7 +860,11 @@ ldaputil_get_saslpath()
 #endif
         }
 #else
+#if defined(__LP64__)
+        saslpath = "/usr/lib/sasl2/amd64";
+#else
         saslpath = "/usr/lib/sasl2";
+#endif
         if (PR_SUCCESS != PR_Access(saslpath, PR_ACCESS_EXISTS)) {
 #ifdef CPU_arm
             /* the latest 32 bit ARM architecture using the hard-float version of EABI. */
