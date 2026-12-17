@@ -84,6 +84,7 @@ agt_sem_open(const char *name, int oflag, mode_t mode, unsigned int value)
     sem_t *sem = sem_open(name, oflag, mode, value);
     char *semname = NULL;
 
+#ifdef LINUX
     if (sem != NULL) {
         if (asprintf(&semname, "/dev/shm/sem.%s", name+1) > 0) {
             int fd = open(semname, O_RDONLY);
@@ -95,6 +96,7 @@ agt_sem_open(const char *name, int oflag, mode_t mode, unsigned int value)
             semname = NULL;
         }
     }
+#endif
     return sem;
 }
 
