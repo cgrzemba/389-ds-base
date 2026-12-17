@@ -11,6 +11,7 @@
 #include <config.h>
 #endif
 #include "mdb_layer.h"
+#include <pthread.h>
 
 #define TXN_MAGIC0                              0x7A78A89A9AAABBBL
 #define TXN_MAGIC1                              0xdeadbeefdeadbeefL

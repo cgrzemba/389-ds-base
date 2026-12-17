@@ -21,6 +21,7 @@
 #include "vlv_srch.h"
 #include "dblayer.h"
 #include "import.h"
+#include <pthread.h>
 
 #define ERR_IMPORT_ABORTED -23
 #define NEED_DN_NORM -24

@@ -15,6 +15,7 @@
 /* dbmdb_ctx_t.c - Handles configuration information that is specific to a MDB backend instance. */
 
 #include "mdb_layer.h"
+#include <pthread.h>
 
 
 /* Forward declarations */

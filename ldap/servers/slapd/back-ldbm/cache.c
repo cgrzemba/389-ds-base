@@ -14,6 +14,7 @@
 /* cache.c - routines to maintain an in-core cache of entries */
 
 #include "back-ldbm.h"
+#include <pthread.h>
 
 #ifdef DEBUG
 #define LDAP_CACHE_DEBUG
