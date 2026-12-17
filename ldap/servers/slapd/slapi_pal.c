@@ -32,6 +32,7 @@
 
 #ifdef OS_solaris
 #include <sys/procfs.h>
+#include <fcntl.h>
 #endif
 
 #if defined(hpux)
