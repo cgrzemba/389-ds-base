@@ -41,12 +41,8 @@
 #include "cert.h"
 #include <plhash.h>
 
-#ifdef SOLARIS
-#include <tnf/probe.h>
-#else
 #define TNF_PROBE_0_DEBUG(a, b, c)
 #define TNF_PROBE_1_DEBUG(a, b, c, d, e, f)
-#endif
 
 #define ACL_PLUGIN_NAME "NSACLPlugin"
 extern char *plugin_name;

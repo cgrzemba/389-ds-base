@@ -32,11 +32,7 @@
 #include "roles_cache.h"
 #include "views.h"
 
-#ifdef SOLARIS
-#include <tnf/probe.h>
-#else
 #define TNF_PROBE_0(a, b, c)
-#endif
 
 #define MAX_NESTED_ROLES 30
 
