@@ -43,6 +43,8 @@
 #endif
 #endif
 
+extern int getdomainname(char *name, int namelen);
+
 static char *
 find_localhost_DNS(void)
 {
