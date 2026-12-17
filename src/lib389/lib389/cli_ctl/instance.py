@@ -214,7 +214,16 @@ def prepare_ds_root(inst, log, args):
     args.root_dir = os.path.normpath(args.root_dir)
     os.makedirs(args.root_dir, 0o700, True)
     # Copy subtrees
-    for dir in ['/usr/share/dirsrv/', '/etc/dirsrv/config',  '/etc/dirsrv/schema', ]:
+    dstdirs = ['/usr/share/dirsrv/', '/etc/dirsrv/config',  '/etc/dirsrv/schema', ]
+    defaultspath = '/usr/share/dirsrv/inf/defaults.inf'
+    libsubpath='lib64'
+    if platform.version().startswith('omnios'):
+        dstdirs = ['/opt/ooce/share/dirsrv/', '/etc/opt/ooce/dirsrv/config',  '/etc/opt/ooce/dirsrv/schema', ]
+        defaultspath = '/opt/ooce/share/dirsrv/inf/defaults.inf'
+        libsubpath='lib/amd64'
+    elif platform.version().startswith('illumos'):
+        libsubpath='lib/amd64'
+    for dir in dstdirs:
         destdir = get_dest(dir)
         log.debug(f'Copying {dir} into {destdir}')
         os.makedirs(destdir, 0o755, True)
@@ -234,7 +243,7 @@ def prepare_ds_root(inst, log, args):
     # Use PO and PF to escape { } in formatted strings
     PO = '{'
     PF = '}'
-    copy_and_substitute('/usr/share/dirsrv/inf/defaults.inf', (
+    copy_and_substitute(defaultspath, (
             ('WORD', ' /', f' {os.path.abspath(args.root_dir)}/'),
             ('LINE', 'with_selinux', 'no'),
             ('LINE', 'with_systemd', '0'),
@@ -243,10 +252,10 @@ def prepare_ds_root(inst, log, args):
             ('LINE', 'prefix', args.root_dir),
             ('LINE', 'bin_dir', '/usr/bin'),
             ('LINE', 'sbin_dir', '/usr/sbin'),
-            ('LINE', 'lib_dir', '/usr/lib64'),
+            ('LINE', 'lib_dir', f'/usr/{libsubpath}'),
             ('LINE', 'data_dir', f'{args.root_dir}/share'),
-            ('LINE', 'inst_dir', f'{args.root_dir}/lib64/slapd-{PO}instance_name{PF}'),
-            ('LINE', 'plugin_dir', '/usr/lib64/dirsrv/plugins'),
+            ('LINE', 'inst_dir', f'{args.root_dir}/{libsubpath}/slapd-{PO}instance_name{PF}'),
+            ('LINE', 'plugin_dir', f'/usr/{libsubpath}/dirsrv/plugins'),
             ('LINE', 'system_schema_dir', f'{args.root_dir}/share/dirsrv/schema'),
        ))
 
