@@ -86,3 +86,9 @@ void remove_slapd_process(void);
 
 #define WAIT_ERROR "Error - wait failed: %s\n"
 /* reason for failure */
+
+#define MKDIR_ERROR "Error - unable to mkdir %s (error %d)\n"
+/* file name, error number */
+
+#define STAT_USER_ERROR "Error - Wrong Uid %d (%d) on %s\n"
+/* current owner, owner should be, file name */

@@ -38,6 +38,26 @@
 #include "slap.h"
 
 static int
+check_or_make_dir(const char *restrict path, int uid)
+{
+	struct stat statbuf;
+
+	if (stat(path, &statbuf) == 0) {
+		if (statbuf.st_uid == uid) {
+			return 0; /* exists and correct owner */
+		}
+		fprintf(stderr, STAT_USER_ERROR, statbuf.st_uid, uid, path);
+		return -2;
+	}
+	if (mkdir(path, 0755) == 0) {
+		return 0;
+	}
+	fprintf(stderr, MKDIR_ERROR, path, errno);
+	return -1;
+}
+
+
+static int
 grab_lockfile(void)
 {
     pid_t pid, owning_pid;
@@ -376,6 +396,10 @@ add_new_slapd_process(int exec_mode, int r_flag, int skip_flag)
     snprintf(server_dir, sizeof(server_dir), "%s/%s", slapdFrontendConfig->lockdir, SERVER_DIR);
     server_dir[sizeof(server_dir) - 1] = (char)0;
 
+    /* check directory */
+    if (check_or_make_dir(slapdFrontendConfig->lockdir, slapdFrontendConfig->localuserinfo->pw_uid) != 0) {
+	    return -1;
+    }
     /* Grab the lockfile */
     if (grab_lockfile() != 0) {
         /* Unable to grab the lockfile */
