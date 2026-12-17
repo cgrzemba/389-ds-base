@@ -331,6 +331,38 @@ extern char *strdup();
 #define MAXPATHLEN _MAX_PATH
 #endif
 
+#endif /* _WINDOWS */
+
+#ifdef SOLARIS
+#include <stdint.h>
+typedef uint8_t  u_int8_t;
+typedef uint16_t u_int16_t;
+typedef uint32_t u_int32_t;
+typedef uint64_t u_int64_t;
+#include <pthread.h>
+
+#include <syslog.h>
+
+typedef struct _code {
+    const char *c_name;
+    int c_val;
+} CODE;
+
+static CODE prioritynames[] = {
+    {"alert",   LOG_ALERT},
+    {"crit",    LOG_CRIT},
+    {"debug",   LOG_DEBUG},
+    {"emerg",   LOG_EMERG},
+    {"err",     LOG_ERR},
+    {"error",   LOG_ERR},
+    {"info",    LOG_INFO},
+    {"notice",  LOG_NOTICE},
+    {"panic",   LOG_EMERG},
+    {"warn",    LOG_WARNING},
+    {"warning", LOG_WARNING},
+    {NULL,      -1}
+};
+
 #endif
 
 #endif /* _PORTABLE_H */
