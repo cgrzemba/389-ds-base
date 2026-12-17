@@ -68,7 +68,7 @@ toupper_fast(int c)
 #define toupper(x) toupper_fast(x)
 
 __attribute__((nonnull (1, 2))) INLINE_DIRECTIVE static int
-strncasecmp_fast(const char *dst, const char *src, int n)
+strncasecmp_fast(const char *dst, const char *src, size_t n)
 {
     int f, l, x = 0;
     do {
