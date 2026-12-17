@@ -36,6 +36,7 @@ extern "C" {
 #include <syslog.h>
 #include <plhash.h>
 #include <stdbool.h>
+#include "ldap/include/portable.h"
 
 #ifdef __GNUC__
     #define __ATTRIBUTE__(x) __attribute__(x)
