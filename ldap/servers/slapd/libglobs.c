@@ -10554,6 +10554,9 @@ config_get_malloc_mmap_threshold()
     return retVal;
 }
 
+#endif
+#endif
+
 static struct {
     const char *name;
     fgot_id_t id;
@@ -10715,10 +10718,6 @@ config_is_control_criticality_ignored(const char *oid)
     CFG_UNLOCK_READ(slapdFrontendConfig);
     return res;
 }
-
-
-#endif
-#endif
 
 char *
 slapi_err2string(int result)
