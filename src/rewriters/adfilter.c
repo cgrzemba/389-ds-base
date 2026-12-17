@@ -17,6 +17,7 @@
  */
 
 #include "slap.h"
+#include <endian.h>
 
 static char *rewriter_name = "filter rewriter adfilter";
 
